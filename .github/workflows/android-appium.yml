@@ -29,7 +29,7 @@ jobs:
 
       - name: Install Appium
         run: |
-          npm install --global appium@3.5.0
+          npm install --global appium@4.0.0-beta.8
           appium driver install uiautomator2
 
       - name: Start emulator
@@ -39,5 +39,12 @@ jobs:
           arch: x86_64
           profile: pixel_6
           script: |
-            appium --base-path /wd/hub --log appium.log &
+            appium --log appium.log &
+            for i in {1..30}; do
+              if curl --fail --silent http://127.0.0.1:4723/status >/dev/null; then
+                break
+              fi
+              sleep 2
+            done
+            curl --fail --silent http://127.0.0.1:4723/status
             mvn test
