@@ -1,0 +1,6 @@
+target/
+qualityflowAgent-log/
+.env
+*.apk
+*.keystore
+*.jks

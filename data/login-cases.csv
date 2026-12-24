@@ -1,0 +1,11 @@
+case_id,scenario,credential_key
+TC-001,valid_login,validUser
+TC-002,invalid_username,invalidUser
+TC-003,invalid_password,invalidPassword
+TC-004,product_list_backpack,validUser
+TC-005,product_details_backpack,validUser
+TC-006,inventory_sort,validUser
+TC-008,cart_add_remove,validUser
+TC-009,cart_contents_navigation,validUser
+TC-010,checkout_required_fields,validUser
+TC-011,checkout_complete,validUser
