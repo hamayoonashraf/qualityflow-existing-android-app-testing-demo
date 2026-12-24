@@ -2,6 +2,25 @@
 
 ## Result
 
+**Latest combined run: PASS** — 10 tests run, 10 passed, 0 failures, 0 errors, 0 skipped.
+
+This is the first run in which all 10 approved cases passed together in one Maven invocation. Earlier, TC-011 passed only in a separate focused retry.
+
+| Case | Result | Verified outcome |
+|---|---|---|
+| TC-001 — Valid demo login opens Products | Passed | Products screen was reached. |
+| TC-002 — Invalid username is rejected | Passed | Expected login error appeared; Products did not open. |
+| TC-003 — Invalid password is rejected | Passed | Expected login error appeared; Products did not open. |
+| TC-004 — Backpack details are correct on Products | Passed | Backpack name and `$29.99` price were verified. |
+| TC-005 — Backpack details page content and return navigation | Passed | Backpack name and description were verified; return navigation reached Products. |
+| TC-006 — Sort the product inventory | Passed | All four requested name/price orderings were verified. |
+| TC-008 — Add and remove a product from the cart | Passed | Cart badge and product Add/Remove state changed as expected. |
+| TC-009 — Verify cart contents and shopping navigation | Passed | Two item titles, prices, quantities, and return navigation were verified. |
+| TC-010 — Require checkout information | Passed | First name, last name, and postal-code validation messages were verified. |
+| TC-011 — Complete the demo checkout | Passed | Overview summary and completion navigation were verified; the cart was cleared. |
+
+## Previous five-case result
+
 **Original suite: PASS** — 5 tests run, 0 failures, 0 errors, 0 skipped.
 
 | Case | Result | Verified outcome |
@@ -24,7 +43,7 @@
 | TC-010 — Require checkout information | Passed | First name, last name, and postal-code validation messages were verified. |
 | TC-011 — Complete the demo checkout | Passed in a focused retry | Summary arithmetic and navigation to the completion screen/Back Home control were verified; returning to Products cleared the cart. The visible `THANK YOU FOR YOUR ORDER` message was confirmed visually, but its text is not exposed through Appium's accessibility tree/page source. The automation uses the Back Home control as the completion-page marker; an exact message-text selector remains unverified. The Checkout Overview Cancel recovery locator was not exercised in a passing case. |
 
-The four cases TC-006 and TC-008–TC-010 passed together. TC-011 passed in a separate focused retry after correcting the completion-page marker. Thus every approved case has a passing execution, but the five did not all pass in a single invocation.
+The four cases TC-006 and TC-008–TC-010 passed together. TC-011 passed in a separate focused retry after correcting the completion-page marker. A later single invocation passed all 10 approved cases together.
 
 ## Reference-project comparison
 
